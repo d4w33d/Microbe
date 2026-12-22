@@ -262,11 +262,20 @@ function update_config_values(array $values, string $level = 'user'): void
  * @param  mixed  $value To set the value, specify anything different than the
  *                       default value. It should be any JSON stringifyable
  *                       value.
+ *                       If $value is a Closure, the stored data will be
+ *                       checked and returns if not null. If null, $value
+ *                       will be executed, stored and returned.
  * @return mixed         Configuration entry's value.
  */
 function stored(?string $var = null, mixed $value = '<@__undefined__@>'): mixed
 {
-    return cfg('~@stored.' . $var, $value);
+    $k = '@stored.' . $var;
+    if (!($value instanceof Closure)) return cfg('~' . $k, $value);
+
+    if (($v = cfg('~' . $k)) !== null) return $v;
+    $result = $value();
+    cfg($k, $result);
+    return $result;
 }
 
 /**
