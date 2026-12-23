@@ -274,14 +274,7 @@ function route(string | array $path, Closure $callback): void
     $path = '/^' . $path . '(?<_tailing_slash>\\/?)$/';
 
     $url = get_relative_url(false);
-if ($path === '/.well-known/assetlinks.json') {
-    var_dump([
-        'regex' => $path,
-        'url' => $url,
-        'match' => preg_match($path, $url, $matches),
-        'matches' => $matches,
-    ]);
-}
+
     if (!preg_match($path, $url, $matches)) return;
 
     if ($url !== '/' && $matches['_tailing_slash'] === '/') {
